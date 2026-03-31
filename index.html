@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex, nofollow"/>
+<title>Nikhil Mandhyani — Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --zoho-blue: #0f4c8a;
+    --zoho-light-blue: #1a73e8;
+    --zoho-accent: #e8442a;
+    --zoho-teal: #00a09b;
+    --zoho-yellow: #f5a623;
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #3c4257;
+    --text-muted: #6b7394;
+    --border: #e2e8f4;
+    --nav-h: 64px;
+    --max-w: 960px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text-dark);
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: var(--zoho-blue);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    z-index: 1000;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 12px; }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, #e8442a 0%, #f5a623 100%);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900; color: #fff; font-size: 16px;
+  }
+  .nav-name {
+    color: #fff; font-family: 'Nunito Sans', sans-serif;
+    font-weight: 800; font-size: 18px;
+  }
+  .nav-links { display: flex; gap: 4px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.82); text-decoration: none;
+    font-size: 13px; font-weight: 600;
+    padding: 7px 13px; border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: rgba(255,255,255,0.13); color: #fff; }
+
+  /* HERO */
+  .hero {
+    margin-top: var(--nav-h);
+    background: linear-gradient(135deg, var(--zoho-blue) 0%, #1a4f7a 55%, #0d3a6e 100%);
+    padding: 64px 40px 72px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,115,232,0.25) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -80px; left: 20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,160,155,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: var(--max-w); margin: 0 auto;
+    display: flex; align-items: center; gap: 36px;
+    position: relative; z-index: 1;
+  }
+  .hero-avatar {
+    width: 108px; height: 108px; flex-shrink: 0;
+    background: linear-gradient(135deg, #e8442a, #f5a623);
+    border-radius: 22px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Nunito Sans', sans-serif;
+    font-weight: 900; color: #fff; font-size: 42px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    animation: fadeUp 0.7s ease both;
+  }
+  .hero-text { flex: 1; animation: fadeUp 0.7s 0.1s ease both; }
+  .hero-text h1 {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 38px; font-weight: 900; color: #fff;
+    letter-spacing: -0.5px; line-height: 1.1;
+  }
+  .hero-text .title {
+    font-size: 17px; color: rgba(255,255,255,0.72);
+    font-weight: 400; margin: 6px 0 18px;
+  }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: rgba(255,255,255,0.9);
+    padding: 4px 13px; border-radius: 20px;
+    font-size: 12.5px; font-weight: 600;
+  }
+  .hero-contact {
+    flex-shrink: 0; display: flex; flex-direction: column; gap: 11px;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 10px;
+    color: rgba(255,255,255,0.85); font-size: 13.5px; text-decoration: none;
+  }
+  .contact-item:hover { color: #fff; }
+
+  /* PAGE */
+  .page { max-width: var(--max-w); margin: 0 auto; padding: 36px 24px 80px; }
+
+  /* SECTION DIVIDER */
+  .section-divider {
+    display: flex; align-items: center; gap: 14px;
+    margin: 40px 0 18px;
+  }
+  .section-divider:first-child { margin-top: 0; }
+  .section-label {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 11px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 1.2px; color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 12px rgba(15,76,138,0.07);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+  }
+  .card + .card { margin-top: 16px; }
+  .card-header {
+    padding: 18px 28px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .card-header-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .card-header h2 {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px; font-weight: 800;
+    text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-mid);
+  }
+  .card-body { padding: 24px 28px; }
+
+  /* ABOUT */
+  .summary-text {
+    font-size: 15.5px; line-height: 1.78; color: var(--text-mid);
+    border-left: 3px solid var(--zoho-light-blue);
+    padding-left: 18px;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px; margin-top: 20px;
+  }
+  .about-stat {
+    background: #f4f6fb; border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 20px; text-align: center;
+  }
+  .stat-num {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 30px; font-weight: 900; color: var(--zoho-blue);
+  }
+  .stat-label {
+    font-size: 12px; color: var(--text-muted); font-weight: 600;
+    margin-top: 4px; text-transform: uppercase; letter-spacing: 0.6px;
+  }
+
+  /* EXPERIENCE */
+  .exp-item { display: flex; gap: 18px; }
+  .exp-timeline { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .exp-dot {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--zoho-light-blue); border: 2px solid #c8d9f5;
+    margin-top: 5px;
+  }
+  .exp-line { flex: 1; width: 2px; background: #d0ddf5; min-height: 20px; }
+  .exp-role {
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 18px; font-weight: 800; color: var(--text-dark);
+  }
+  .exp-company { font-size: 14px; color: var(--zoho-light-blue); font-weight: 700; margin-top: 3px; }
+  .exp-date {
+    display: inline-block; margin-top: 5px;
+    background: #eef3fc; color: var(--zoho-blue);
+    font-size: 12px; font-weight: 700; padding: 2px 11px; border-radius: 20px;
+  }
+  .exp-desc { font-size: 14.5px; color: var(--text-mid); line-height: 1.7; margin-top: 10px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project-card {
+    background: #f4f6fb; border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 20px 18px;
+    position: relative; overflow: hidden;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .project-card:hover { box-shadow: 0 6px 24px rgba(15,76,138,0.13); transform: translateY(-2px); }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .project-card:nth-child(1)::before { background: linear-gradient(90deg,#0f4c8a,#1a73e8); }
+  .project-card:nth-child(2)::before { background: linear-gradient(90deg,#e8442a,#f5a623); }
+  .project-card:nth-child(3)::before { background: linear-gradient(90deg,#00a09b,#1a73e8); }
+  .project-card:nth-child(4)::before { background: linear-gradient(90deg,#f5a623,#e8442a); }
+  .project-card:nth-child(5)::before { background: linear-gradient(90deg,#6c47ff,#1a73e8); }
+  .project-card:nth-child(6)::before { background: linear-gradient(90deg,#00a09b,#6c47ff); }
+  .project-wide { grid-column: 1 / -1; }
+  .project-num { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.1px; color: var(--text-muted); margin-bottom: 5px; }
+  .project-title { font-family: 'Nunito Sans', sans-serif; font-size: 14.5px; font-weight: 800; color: var(--text-dark); margin-bottom: 11px; line-height: 1.3; }
+  .project-bullets { list-style: none; }
+  .project-bullets li { font-size: 12.5px; color: var(--text-mid); line-height: 1.58; padding-left: 14px; position: relative; margin-bottom: 5px; }
+  .project-bullets li::before { content: '•'; position: absolute; left: 0; color: var(--zoho-light-blue); font-weight: 900; }
+
+  /* SKILLS */
+  .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .skill-group { margin-bottom: 20px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.9px; color: var(--text-muted); margin-bottom: 8px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+  .skill-tag { background: #eef3fc; color: var(--zoho-blue); font-size: 12.5px; font-weight: 700; padding: 5px 12px; border-radius: 6px; border: 1px solid #d0ddf5; }
+  .soft-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .soft-item { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--text-mid); font-weight: 600; background: #f4f6fb; border: 1px solid var(--border); border-radius: 8px; padding: 9px 14px; }
+  .soft-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--zoho-teal); flex-shrink: 0; }
+
+  /* ZOHO PROFICIENCY */
+  .zoho-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .zoho-item { background: #f4f6fb; border-radius: 10px; padding: 14px 6px; border: 1px solid var(--border); text-align: center; min-width: 0; }
+  .z-name { font-size: 11.5px; font-weight: 700; color: var(--text-mid); margin-bottom: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .stars { display: flex; justify-content: center; gap: 2px; }
+  .star { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+  .star.filled { background: var(--zoho-light-blue); }
+  .star.empty { background: #d0ddf5; }
+
+  /* CERTS */
+  .certs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .cert-card { background: #f4f6fb; border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; gap: 12px; align-items: flex-start; }
+  .cert-num { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg, var(--zoho-light-blue), var(--zoho-teal)); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cert-title { font-size: 13.5px; font-weight: 700; color: var(--text-dark); line-height: 1.35; }
+  .cert-source { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  /* EDUCATION */
+  .edu-block { display: flex; gap: 20px; align-items: center; }
+  .edu-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, #0f4c8a, #1a73e8); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .edu-degree { font-family: 'Nunito Sans', sans-serif; font-size: 18px; font-weight: 800; color: var(--text-dark); }
+  .edu-uni { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
+  .edu-year { display: inline-block; margin-top: 8px; background: #eef3fc; color: var(--zoho-blue); font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 20px; }
+
+  /* FOOTER */
+  footer { background: var(--zoho-blue); text-align: center; padding: 28px; color: rgba(255,255,255,0.6); font-size: 13px; }
+  footer span { color: rgba(255,255,255,0.9); font-weight: 700; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 760px) {
+    .hero-inner { flex-direction: column; align-items: flex-start; }
+    .hero-contact { margin-left: 0; }
+    .projects-grid, .skills-layout, .zoho-grid, .certs-grid, .soft-grid, .about-stats { grid-template-columns: 1fr 1fr; }
+    .zoho-grid { grid-template-columns: repeat(3, 1fr); }
+    .nav-links { display: none; }
+    nav { padding: 0 18px; }
+  }
+  @media (max-width: 480px) {
+    .projects-grid, .skills-layout, .certs-grid, .soft-grid, .about-stats { grid-template-columns: 1fr; }
+    .zoho-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">NM</div>
+    <div class="nav-name">Nikhil Mandhyani</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-avatar">N</div>
+    <div class="hero-text">
+      <h1>Nikhil Mandhyani</h1>
+      <p class="title">Software Developer · Zoho Ecosystem Specialist</p>
+      <div class="hero-chips">
+        <span class="chip">Zoho Creator</span>
+        <span class="chip">Deluge Script</span>
+        <span class="chip">API Integration</span>
+        <span class="chip">React JS</span>
+        <span class="chip">Workflow Automation</span>
+        <span class="chip">Analytics</span>
+      </div>
+    </div>
+    <div class="hero-contact">
+      <a class="contact-item" href="mailto:nikhilmandhyani1@gmail.com">
+        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        nikhilmandhyani1@gmail.com
+      </a>
+
+
+    </div>
+  </div>
+</section>
+
+<div class="page">
+
+  <!-- ABOUT -->
+  <div class="section-divider" id="about">
+    <span class="section-label">About</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#eef3fc;">
+        <svg width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <h2>About Me</h2>
+    </div>
+    <div class="card-body">
+      <p class="summary-text">
+        Results-driven Software Developer with hands-on experience in building and automating end-to-end business applications. Proficient in full-stack development, workflow automation, and data-driven analytics — with a proven ability to optimize processes and enhance system efficiency. Adept at translating complex business requirements into scalable, high-performance solutions that deliver measurable impact.
+      </p>
+      <div class="about-stats">
+        <div class="about-stat"><div class="stat-num">3+</div><div class="stat-label">Years Experience</div></div>
+        <div class="about-stat"><div class="stat-num">6</div><div class="stat-label">Major Projects</div></div>
+        <div class="about-stat"><div class="stat-num">10</div><div class="stat-label">Zoho Products</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section-divider" id="experience">
+    <span class="section-label">Experience</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#eef3fc;">
+        <svg width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+      </div>
+      <h2>Work Experience</h2>
+    </div>
+    <div class="card-body">
+      <div class="exp-item">
+        <div class="exp-timeline">
+          <div class="exp-dot" style="background:#00a09b; border-color:#b2e0de;"></div>
+          <div class="exp-line"></div>
+        </div>
+        <div>
+          <div class="exp-role">Software Developer</div>
+          <div class="exp-company">NuageCX Consulting Pvt Ltd</div>
+          <span class="exp-date">May 2023 – Nov 2025</span>
+          <p class="exp-desc">Developed and maintained scalable enterprise applications with a focus on backend optimization, automation, and performance enhancement. Collaborated with cross-functional teams to deliver reliable, efficient, and user-friendly software solutions across the Zoho ecosystem. Drove end-to-end ownership of integrations, dashboard design, and workflow automation to streamline core business operations.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section-divider" id="projects">
+    <span class="section-label">Projects</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#eef3fc;">
+        <svg width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>
+      </div>
+      <h2>Key Projects</h2>
+    </div>
+    <div class="card-body">
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-num">Project 01</div>
+          <div class="project-title">Zoho API Integration Framework</div>
+          <ul class="project-bullets">
+            <li>Engineered a robust API framework for data exchange between Zoho apps (Creator, CRM, Books, Payroll) and third-party systems like Bexio, MS SQL, and Time Champ.</li>
+            <li>Implemented REST APIs, Deluge scripts, and OAuth 2.0 authentication for Zoho-to-Zoho and external integrations.</li>
+            <li>Developed real-time attendance synchronization between Zoho People and biometric systems.</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project 02</div>
+          <div class="project-title">Zoho Creator Interactive Dashboard Widgets</div>
+          <ul class="project-bullets">
+            <li>Designed interactive UI dashboards within Zoho Creator using HTML, CSS, JavaScript, and Deluge.</li>
+            <li>Built custom widgets for dynamic record visualization, drill-down insights, and performance tracking.</li>
+            <li>Enhanced UX with responsive layouts and asynchronous data loading.</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project 03</div>
+          <div class="project-title">Zoho Analytics Profitability & Projection Dashboard</div>
+          <ul class="project-bullets">
+            <li>Built an end-to-end dashboard to track project-wise receivables, revenue projections, and profitability trends.</li>
+            <li>Integrated data from Zoho Books, Projects, and Creator for unified financial visibility.</li>
+            <li>Designed KPIs for receivable aging, profit/loss tracking, and monthly projections.</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project 04</div>
+          <div class="project-title">Employee Efficiency & Reward System</div>
+          <ul class="project-bullets">
+            <li>Developed a Zoho Creator app to calculate employee efficiency from planned vs. actual project hours.</li>
+            <li>Automated performance scoring and integrated results with attendance data.</li>
+            <li>Triggered automated reward and bonus eligibility for top-performing employees.</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project 05</div>
+          <div class="project-title">Zoho Extensions — Creator & Projects</div>
+          <ul class="project-bullets">
+            <li>Developed custom Zoho Extensions for Zoho Creator to extend native functionality with tailored UI components and business logic.</li>
+            <li>Built extensions for Zoho Projects to enhance project tracking, reporting, and team collaboration workflows.</li>
+            <li>Published and managed extensions following Zoho Marketplace standards for deployment and maintenance.</li>
+          </ul>
+        </div>
+        <div class="project-card">
+          <div class="project-num">Project 06</div>
+          <div class="project-title">Workflow Automation & Scheduler Setup (Zoho CRM & Creator)</div>
+          <ul class="project-bullets">
+            <li>Designed and implemented workflow automations, schedulers, and logic-based triggers to streamline key business functions including task assignments, follow-ups, and data synchronization across Zoho CRM and Creator.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section-divider" id="skills">
+    <span class="section-label">Skills</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#eef3fc;">
+        <svg width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <h2>Technical Skills</h2>
+    </div>
+    <div class="card-body">
+      <div class="skills-layout">
+        <div>
+          <div class="skill-group">
+            <div class="skill-group-label">Languages</div>
+            <div class="skill-tags">
+              <span class="skill-tag">Deluge Script</span><span class="skill-tag">Python</span><span class="skill-tag">SQL</span><span class="skill-tag">HTML / CSS / JS</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Libraries & Frameworks</div>
+            <div class="skill-tags"><span class="skill-tag">React JS</span><span class="skill-tag">Pandas</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Zoho Development</div>
+            <div class="skill-tags"><span class="skill-tag">Zoho Extensions</span><span class="skill-tag">Zoho Widgets</span><span class="skill-tag">Zoho SDK</span></div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-group-label">Databases</div>
+            <div class="skill-tags"><span class="skill-tag">MySQL</span><span class="skill-tag">MS SQL</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="skill-group-label">Soft Skills</div>
+          <div class="soft-grid">
+            <div class="soft-item"><div class="soft-dot"></div>Project Management</div>
+            <div class="soft-item"><div class="soft-dot"></div>Requirement Gathering</div>
+            <div class="soft-item"><div class="soft-dot"></div>Client Communication</div>
+            <div class="soft-item"><div class="soft-dot"></div>Problem Solving</div>
+            <div class="soft-item"><div class="soft-dot"></div>Team Collaboration</div>
+            <div class="soft-item"><div class="soft-dot"></div>Process Optimization</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#fff3ef;">
+        <svg width="16" height="16" fill="#e8442a" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      </div>
+      <h2>Zoho Ecosystem Proficiency</h2>
+    </div>
+    <div class="card-body">
+      <div class="zoho-grid">
+        <div class="zoho-item"><div class="z-name">CRM</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Creator</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Books</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Analytics</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Desk</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">People</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Deluge</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Payroll</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Extensions</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div></div></div>
+        <div class="zoho-item"><div class="z-name">Projects</div><div class="stars"><div class="star filled"></div><div class="star filled"></div><div class="star filled"></div><div class="star empty"></div><div class="star empty"></div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICATIONS -->
+  <div class="section-divider" id="certifications">
+    <span class="section-label">Certifications</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#fef7ec;">
+        <svg width="16" height="16" fill="none" stroke="#f5a623" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+      </div>
+      <h2>Certifications</h2>
+    </div>
+    <div class="card-body">
+      <div class="certs-grid">
+        <div class="cert-card">
+          <div class="cert-num">1</div>
+          <div><div class="cert-title">Full Stack Java Development</div><div class="cert-source">Qspiders, Pune</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-num">2</div>
+          <div><div class="cert-title">Full Python Mastery 1.0 Basic to Advance</div><div class="cert-source">Codewithrandom.dev</div></div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-num">3</div>
+          <div><div class="cert-title">React JS Mastery</div><div class="cert-source">Udemy</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="section-divider" id="education">
+    <span class="section-label">Education</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <div class="card-header-icon" style="background:#eef3fc;">
+        <svg width="16" height="16" fill="none" stroke="#1a73e8" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+      </div>
+      <h2>Education</h2>
+    </div>
+    <div class="card-body">
+      <div class="edu-block">
+        <div class="edu-icon">
+          <svg width="26" height="26" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+        </div>
+        <div>
+          <div class="edu-degree">BE in Mechanical Engineering</div>
+          <div class="edu-uni">RTMNU, Nagpur</div>
+          <span class="edu-year">Graduated 2022</span>
+        </div>
+      </div>
+    </div>
+  </d    </div>
+
+  </div>
+
+</div>
+
+<footer>
+  <p>� 2026 Nikhil Mandhyani. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
+
+
